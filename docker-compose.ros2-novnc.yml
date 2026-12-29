@@ -3,7 +3,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.ros2-novnc
-    platform: linux/arm64
+    # Override when building for another architecture, e.g. DOCKER_PLATFORM=linux/amd64.
+    platform: "${DOCKER_PLATFORM:-linux/arm64}"
     network_mode: host
     ipc: host
     shm_size: 1gb
