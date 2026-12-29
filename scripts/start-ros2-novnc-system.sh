@@ -32,6 +32,21 @@ doctor_hint() {
   echo "Run ./scripts/doctor-ros2-novnc-system.sh for a full startup check."
 }
 
+detect_primary_ipv4() {
+  local address=""
+
+  if command -v ip >/dev/null 2>&1; then
+    address="$(ip -4 route get 1.1.1.1 2>/dev/null \
+      | awk '{ for (i = 1; i <= NF; i++) if ($i == "src") { print $(i + 1); exit } }' || true)"
+  fi
+  if [ -z "$address" ]; then
+    address="$(hostname -I 2>/dev/null | awk '{ print $1 }' || true)"
+  fi
+  if [ -n "$address" ]; then
+    printf '%s\n' "$address"
+  fi
+}
+
 if [ ! -f "/opt/ros/${ROS_DISTRO}/setup.bash" ]; then
   echo "Missing /opt/ros/${ROS_DISTRO}/setup.bash"
   echo "Install ROS 2 ${ROS_DISTRO} on the remote Ubuntu / ROS 2 device first, or set ROS_DISTRO in .env."
@@ -175,10 +190,11 @@ if ! kill -0 "$xterm_pid" 2>/dev/null; then
   exit 1
 fi
 
-remote_host="$(hostname -I 2>/dev/null | awk '{print $1}' || true)"
+remote_host="$(detect_primary_ipv4)"
 if [ -z "$remote_host" ]; then
   remote_host="$(hostname)"
 fi
+remote_addrs="$(hostname -I 2>/dev/null || true)"
 remote_user="${USER:-$(id -un)}"
 
 echo "noVNC is listening on port ${NOVNC_PORT}"
@@ -186,6 +202,9 @@ if [ "${NOVNC_LISTEN_HOST}" = "127.0.0.1" ] || [ "${NOVNC_LISTEN_HOST}" = "local
   echo "Secure mode is enabled."
   echo "On the local computer terminal, run:"
   echo "  ssh -N -L 18080:127.0.0.1:${NOVNC_PORT} ${remote_user}@${remote_host}"
+  if [ -n "$remote_addrs" ]; then
+    echo "Detected addresses (try another if the SSH command cannot connect): ${remote_addrs}"
+  fi
   echo "Then open this URL in the local browser:"
   echo "  http://localhost:18080/vnc.html"
 else
