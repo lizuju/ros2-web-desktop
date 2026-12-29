@@ -77,6 +77,7 @@ cd ros2-web-desktop
 安装脚本会自动：
 
 - 创建 `.env`
+- 检测 `/opt/ros` 下已安装的 ROS 2 发行版，并询问使用哪一个
 - 询问 `ROS_DOMAIN_ID`
 - 询问机器人工作区 setup 文件路径，例如 `/home/<user>/<robot_ws>/install/setup.bash`
 - 自动推荐不常见且未占用的端口，通常从 `31880` 和 `31901` 开始找
@@ -87,13 +88,16 @@ cd ros2-web-desktop
 提示项说明：
 
 ```text
+ROS 2 distro:
+  使用哪个已安装的 ROS 2 发行版。脚本会列出 /opt/ros 下找到的值，例如 humble、jazzy。
+
 ROS_DOMAIN_ID:
-  填机器人 ROS 2 使用的 domain id。不确定时先用 0。
+  填机器人 ROS 2 使用的 domain id，范围 0-232。不确定时先用 0。
 
 Absolute robot workspace setup file:
   如果机器人工作区需要 source，填写绝对路径。
   例如 /home/<user>/<robot_ws>/install/setup.bash
-  不需要则直接回车。
+  文件必须已经存在；不需要则直接回车。
 
 noVNC web port:
   远程设备上的 noVNC 网页端口。建议直接回车使用推荐值。
