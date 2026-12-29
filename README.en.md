@@ -77,6 +77,7 @@ cd ros2-web-desktop
 The setup script will:
 
 - create `.env`
+- detect the ROS 2 distributions installed under `/opt/ros` and ask which one to use
 - ask for `ROS_DOMAIN_ID`
 - ask for the robot workspace setup file, such as `/home/<user>/<robot_ws>/install/setup.bash`
 - suggest uncommon free ports, usually starting from `31880` and `31901`
@@ -87,11 +88,14 @@ The setup script will:
 Prompt guidance:
 
 ```text
+ROS 2 distro:
+  Installed ROS 2 distribution to use. The script lists values found under /opt/ros, such as humble or jazzy.
+
 ROS_DOMAIN_ID:
-  Use the same ROS 2 domain ID as the robot. If unsure, start with 0.
+  Use the same ROS 2 domain ID as the robot, in the range 0-232. If unsure, start with 0.
 
 Absolute robot workspace setup file:
-  Enter the absolute setup path if the robot workspace needs sourcing.
+  Enter the absolute setup path if the robot workspace needs sourcing. The file must already exist.
   Example: /home/<user>/<robot_ws>/install/setup.bash
   Press Enter if not needed.
 
