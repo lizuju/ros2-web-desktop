@@ -60,6 +60,8 @@ pids+=("$!")
 names+=("websockify")
 logs+=("/tmp/ros2-novnc/novnc.log")
 
+# Variables in the single-quoted string are expanded by the inner bash -lc.
+# shellcheck disable=SC2016
 xterm -title "ROS 2 Remote Desktop" -geometry 132x36+20+20 -e bash -lc 'source /opt/ros/${ROS_DISTRO}/setup.bash; [ -f /root/ros2_ws/install/setup.bash ] && source /root/ros2_ws/install/setup.bash; echo "ROS_DOMAIN_ID=${ROS_DOMAIN_ID}"; echo "Run: ros2 topic list"; echo "Run: rviz2"; echo "Run: rqt"; exec bash' >/tmp/ros2-novnc/xterm.log 2>&1 &
 
 echo "noVNC is listening on port ${NOVNC_PORT}"
