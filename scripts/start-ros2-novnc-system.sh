@@ -156,6 +156,8 @@ names+=("websockify")
 logs+=("${PROJECT_DIR}/logs/novnc.log")
 record_pid websockify "$!"
 
+# Variables in the single-quoted string are expanded by the inner bash -lc.
+# shellcheck disable=SC2016
 xterm -title "ROS 2 Remote Desktop" -geometry 132x36+20+20 -e bash -lc 'source /opt/ros/${ROS_DISTRO}/setup.bash; [ -n "${ROS_SETUP}" ] && [ -f "${ROS_SETUP}" ] && source "${ROS_SETUP}"; [ -f "${PROJECT_DIR}/ros2_ws/install/setup.bash" ] && source "${PROJECT_DIR}/ros2_ws/install/setup.bash"; echo "ROS_DOMAIN_ID=${ROS_DOMAIN_ID}"; echo "Run: ros2 topic list"; echo "Run: rviz2"; echo "Run: rqt"; exec bash' >"${PROJECT_DIR}/logs/xterm.log" 2>&1 &
 xterm_pid="$!"
 record_pid xterm "$xterm_pid"

@@ -1,0 +1,2 @@
+# Scripts source runtime-generated files such as .env and /opt/ros/*/setup.bash.
+disable=SC1090,SC1091
