@@ -8,7 +8,7 @@ cd "$PROJECT_DIR"
 
 is_port_free() {
   local port="$1"
-  ! ss -lnt 2>/dev/null | awk '{print $4}' | grep -Eq "(^|:)${port}$"
+  ! ss -lnt 2>/dev/null | awk '{print $4}' | grep -E "(^|:)${port}$" >/dev/null
 }
 
 find_free_port() {
