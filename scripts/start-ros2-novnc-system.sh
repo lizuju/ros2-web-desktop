@@ -49,7 +49,7 @@ port_owner_lines() {
   ss -lntp 2>/dev/null | awk -v port=":${port}" '$4 ~ port "$" { print }'
 }
 
-if port_owner_lines "$NOVNC_PORT" | grep -q .; then
+if [ -n "$(port_owner_lines "$NOVNC_PORT")" ]; then
   echo "NOVNC_PORT=${NOVNC_PORT} is already in use:"
   port_owner_lines "$NOVNC_PORT"
   echo "Run ./scripts/stop-ros2-novnc-system.sh to stop this project's old processes, or choose another NOVNC_PORT in .env."
@@ -57,7 +57,7 @@ if port_owner_lines "$NOVNC_PORT" | grep -q .; then
   exit 1
 fi
 
-if port_owner_lines "$VNC_PORT" | grep -q .; then
+if [ -n "$(port_owner_lines "$VNC_PORT")" ]; then
   echo "VNC_PORT=${VNC_PORT} is already in use:"
   port_owner_lines "$VNC_PORT"
   echo "Run ./scripts/stop-ros2-novnc-system.sh to stop this project's old processes, or choose another VNC_PORT in .env."
